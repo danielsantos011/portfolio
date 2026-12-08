@@ -1,0 +1,1591 @@
+/* =========================================================
+   Portfólio — Daniel Santos
+   Estilo "bento" escuro. Mobile first: os estilos base são
+   para celular, e os @media (min-width) ajustam telas maiores.
+   ========================================================= */
+
+/* ---------- 1. Variáveis (cores, fontes, medidas) ---------- */
+:root {
+  /* Cores */
+  --cor-fundo: #120F0E;
+  --cor-pontos: #2E2622;
+  --cor-cartao: #1C1816;
+  --cor-cartao-escuro: #161210;
+  --cor-reserva: #2A2320;      /* fundo dos espaços reservados para imagens */
+  --cor-borda: #3A302B;
+  --cor-texto: #FBF3EC;
+  --cor-texto-2: #B8ABA1;
+  --cor-laranja: #FF7A1A;
+  --cor-laranja-hover: #FF8F3F;
+  --cor-laranja-claro: #FFB37A;
+  --cor-creme: #FFE3CC;
+  --cor-verde: #3DDC84;
+  --cor-sobre-laranja: #120F0E;  /* texto em cima do laranja e do creme (igual nos dois temas) */
+  --cor-header: rgba(18, 15, 14, 0.82);
+  --cor-hover: rgba(251, 243, 236, 0.07);
+  --sombra: rgba(0, 0, 0, 0.45);
+
+  /* Fontes */
+  --fonte-texto: "Sora", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fonte-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  /* Cantos */
+  --raio-cartao: 28px;
+  --raio-interno: 20px;
+  --raio-pilula: 999px;
+
+  /* Espaços */
+  --espaco-grade: 16px;
+  --altura-header: 76px;
+}
+
+/* Tema claro: o <html> recebe data-theme="light" (veja main.js).
+   Só as cores mudam; o resto do CSS continua igual porque usa as variáveis.
+   O laranja fica um pouco mais escuro para ter bom contraste no fundo claro. */
+[data-theme="light"] {
+  --cor-fundo: #FBF6F1;
+  --cor-pontos: #E4D7CC;
+  --cor-cartao: #FFFFFF;
+  --cor-reserva: #F3EAE2;
+  --cor-borda: #E6D8CC;
+  --cor-texto: #1F1714;
+  --cor-texto-2: #6B5D53;
+  --cor-laranja: #E8650C;
+  --cor-laranja-hover: #FF7A1A;
+  --cor-laranja-claro: #B4520A;
+  --cor-verde: #1FA75A;
+  --cor-header: rgba(251, 246, 241, 0.85);
+  --cor-hover: rgba(31, 23, 20, 0.06);
+  --sombra: rgba(80, 45, 20, 0.16);
+}
+
+/* O terminal e o bloco de código continuam escuros nos dois temas */
+[data-theme="light"] .terminal,
+[data-theme="light"] .project__media--code {
+  --cor-cartao: #1C1816;
+  --cor-texto: #FBF3EC;
+  --cor-texto-2: #B8ABA1;
+  --cor-laranja: #FF7A1A;
+  --cor-laranja-claro: #FFB37A;
+  --cor-verde: #3DDC84;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --raio-cartao: 32px;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --raio-cartao: 36px;
+  }
+}
+
+/* ---------- 2. Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--fonte-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  /* Grade de pontinhos a cada 28px */
+  background-image: radial-gradient(circle, var(--cor-pontos) 1.2px, transparent 1.6px);
+  background-size: 28px 28px;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* Foco visível para quem navega pelo teclado */
+:focus-visible {
+  outline: 3px solid var(--cor-laranja-claro);
+  outline-offset: 3px;
+}
+
+/* Seções recebem foco ao clicar no menu; não precisam de contorno */
+[tabindex="-1"]:focus {
+  outline: none;
+}
+
+/* Barra de rolagem personalizada (Chrome, Edge, Safari, Opera)
+   Uma "pílula" laranja com borda da cor do fundo, que parece flutuar. */
+html::-webkit-scrollbar {
+  width: 14px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--cor-fundo);
+}
+
+html::-webkit-scrollbar-thumb {
+  min-height: 60px;
+  border: 4px solid var(--cor-fundo);
+  border-radius: var(--raio-pilula);
+  background: linear-gradient(180deg, var(--cor-laranja-hover), var(--cor-laranja));
+}
+
+/* Ao passar o mouse, a pílula fica um pouco mais grossa */
+html::-webkit-scrollbar-thumb:hover {
+  border-width: 3px;
+  background: var(--cor-laranja);
+}
+
+/* Firefox não aceita os estilos acima; lá usamos a versão simples */
+@supports (-moz-appearance: none) {
+  html {
+    scrollbar-color: var(--cor-laranja) var(--cor-fundo);
+    scrollbar-width: thin;
+  }
+}
+
+/* Barra de rolagem do bloco de código (quando ele não cabe) */
+.code-sample::-webkit-scrollbar {
+  height: 8px;
+}
+
+.code-sample::-webkit-scrollbar-thumb {
+  border-radius: var(--raio-pilula);
+  background: #3A302B;
+}
+
+/* Linha de progresso embaixo do header: enche conforme a página desce.
+   O main.js atualiza a variável --progresso (de 0 a 1). */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--cor-laranja), var(--cor-laranja-hover));
+  box-shadow: 0 0 10px var(--cor-laranja);
+  transform: scaleX(var(--progresso, 0));
+  transform-origin: left;
+  border-radius: 0 3px 3px 0;
+}
+
+::selection {
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+}
+
+/* Texto escondido na tela, mas lido por leitores de tela */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 18px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(1120px, 100% - 32px);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(1120px, 100% - 48px);
+  }
+}
+
+/* As seções param abaixo do header fixo ao rolar até elas */
+section[id] {
+  scroll-margin-top: calc(var(--altura-header) + 12px);
+}
+
+.accent {
+  color: var(--cor-laranja);
+}
+
+/* ---------- 3. Componentes reutilizáveis ---------- */
+
+/* Cartão */
+.card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+
+.card--accent {
+  border: 1.5px solid var(--cor-laranja);
+}
+
+@media (min-width: 768px) {
+  .card {
+    padding: 32px;
+  }
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid transparent;
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-texto);
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.btn--primary {
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+}
+
+.btn--primary:hover {
+  background: var(--cor-laranja-hover);
+  transform: translateY(-2px);
+}
+
+.btn--ghost {
+  border-color: var(--cor-borda);
+  background: transparent;
+  color: var(--cor-texto);
+}
+
+.btn--ghost:hover {
+  border-color: var(--cor-laranja);
+  transform: translateY(-2px);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 8px 16px;
+  font-size: 0.85rem;
+}
+
+/* Rótulo pequeno em fonte mono ("sobre", "formação"...) */
+.label {
+  display: block;
+  margin-bottom: 12px;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--cor-laranja-claro);
+}
+
+/* Etiquetas flutuantes (stickers) */
+.sticker {
+  --rot: 0deg;
+  position: absolute;
+  z-index: 2;
+  padding: 8px 16px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-sobre-laranja);
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 0 10px 24px var(--sombra);
+  transform: rotate(var(--rot));
+}
+
+/* Animação de flutuar: sobe e desce devagar mantendo a inclinação */
+.float {
+  animation: flutuar 5s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+  0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); }
+  50%      { transform: translateY(-8px) rotate(var(--rot, 0deg)); }
+}
+
+/* ---------- 4. Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--cor-header);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+}
+
+.header__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--altura-header);
+  padding-block: 14px;
+}
+
+.logo {
+  margin-right: auto;
+  font-family: var(--fonte-mono);
+  font-size: 1rem;
+  font-weight: 500;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--cor-laranja);
+}
+
+/* Botão hambúrguer */
+.menu-toggle {
+  order: 3;
+  display: grid;
+  place-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-cartao);
+}
+
+.menu-toggle span {
+  display: block;
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--cor-texto);
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+/* Vira um "X" quando o menu está aberto */
+.menu-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Menu: no celular é uma caixa que abre embaixo do header */
+.nav {
+  position: absolute;
+  top: calc(100% - 4px);
+  left: 0;
+  right: 0;
+  display: none;
+  padding: 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+  box-shadow: 0 20px 40px var(--sombra);
+}
+
+.nav.is-open {
+  display: block;
+}
+
+.nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav__link {
+  display: block;
+  padding: 12px 18px;
+  border-radius: var(--raio-pilula);
+  font-size: 1rem;
+  text-decoration: none;
+  color: var(--cor-texto);
+  transition: background-color 0.2s ease;
+}
+
+.nav__link:hover {
+  background: var(--cor-hover);
+}
+
+.nav__link.is-active {
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+  font-weight: 600;
+}
+
+/* Seletor de idioma */
+.lang {
+  order: 2;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-cartao);
+}
+
+.lang__icon {
+  display: none;
+  width: 18px;
+  height: 18px;
+  margin: 0 4px 0 8px;
+  color: var(--cor-texto-2);
+}
+
+.lang__btn {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cor-texto);
+  transition: background-color 0.2s ease;
+}
+
+.lang__btn:hover {
+  background: var(--cor-hover);
+}
+
+.lang__btn[aria-pressed="true"] {
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+}
+
+@media (min-width: 400px) {
+  .lang__icon {
+    display: block;
+  }
+
+  .lang__btn {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Botão de tema (sol / lua) */
+.theme-toggle {
+  order: 2;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--cor-borda);
+  border-radius: 50%;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  transition: border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--cor-laranja);
+  color: var(--cor-laranja);
+}
+
+.theme-toggle svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* No tema escuro mostra o sol (para ir ao claro); no claro, a lua */
+.theme-toggle__moon,
+[data-theme="light"] .theme-toggle__sun {
+  display: none;
+}
+
+[data-theme="light"] .theme-toggle__moon {
+  display: block;
+}
+
+@media (min-width: 400px) {
+  .theme-toggle {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* Desktop: menu em pílula sempre visível
+   (abaixo de 960px os 5 itens não cabem, então fica o hambúrguer) */
+@media (min-width: 960px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .nav {
+    position: static;
+    display: block;
+    padding: 4px;
+    border-radius: var(--raio-pilula);
+    box-shadow: none;
+  }
+
+  .nav__list {
+    flex-direction: row;
+    gap: 2px;
+  }
+
+  .nav__link {
+    padding: 8px 16px;
+    font-size: 0.875rem;
+  }
+
+  .lang {
+    order: 0;
+  }
+}
+
+/* ---------- 5. Hero (grade bento) ---------- */
+.bento {
+  display: grid;
+  gap: var(--espaco-grade);
+  padding-top: 12px;
+}
+
+.hero__main {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+  padding: 28px 22px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 10px;
+  padding: 7px 14px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  background: var(--cor-reserva);
+  font-size: 0.8rem;
+}
+
+/* Ponto verde pulsando */
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cor-verde);
+  animation: pulsar 2s ease-out infinite;
+}
+
+@keyframes pulsar {
+  0%   { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0.6); }
+  70%  { box-shadow: 0 0 0 8px rgba(61, 220, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(61, 220, 132, 0); }
+}
+
+.hero__title {
+  font-size: clamp(2rem, 1.1rem + 4vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.045em;
+  overflow-wrap: break-word;
+}
+
+.hero__text {
+  max-width: 52ch;
+  color: var(--cor-texto-2);
+  font-size: clamp(0.95rem, 0.9rem + 0.3vw, 1.05rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+/* Cartão da foto */
+.photo {
+  padding: 0;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background: var(--cor-reserva);
+}
+
+.photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--cor-texto-2);
+  font-size: 0.85rem;
+}
+
+/* Quando não há foto, o main.js adiciona .is-empty e a imagem some */
+.photo.is-empty img {
+  display: none;
+}
+
+/* Terminal flutuante */
+.terminal-wrap {
+  padding: 6px 4px 10px;
+}
+
+.terminal {
+  --rot: -1.5deg;
+  padding: 18px 22px;
+  border: 1.5px solid var(--cor-laranja);
+  border-radius: 24px;
+  background: var(--cor-cartao);
+  color: var(--cor-texto);
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  box-shadow: 0 20px 40px var(--sombra);
+  transform: rotate(var(--rot));
+}
+
+.terminal__dots {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+.terminal__dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FF5F57;
+}
+
+.terminal__dots span:nth-child(2) { background: #FEBC2E; }
+.terminal__dots span:nth-child(3) { background: #28C840; }
+
+.terminal__line {
+  min-height: 1.7em;
+  line-height: 1.7;
+}
+
+.terminal__prompt {
+  margin-right: 8px;
+  color: var(--cor-laranja);
+}
+
+.terminal__ok {
+  color: var(--cor-texto-2);
+}
+
+.terminal__check {
+  color: var(--cor-verde);
+}
+
+.terminal__cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: var(--cor-texto);
+  animation: piscar 1s steps(1) infinite;
+}
+
+@keyframes piscar {
+  50% { opacity: 0; }
+}
+
+@media (min-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+
+  .hero__main {
+    grid-column: 1 / -1;
+    padding: 44px;
+  }
+
+  .photo {
+    aspect-ratio: 1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero {
+    grid-template-columns: 2fr 1fr;
+    align-items: stretch;
+  }
+
+  .hero__main {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    padding: 48px;
+  }
+}
+
+/* ---------- 6. Faixa de tecnologias ---------- */
+.marquee {
+  margin-top: var(--espaco-grade);
+  padding: 14px 0;
+  overflow: hidden;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-laranja);
+  color: var(--cor-sobre-laranja);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: correr 32s linear infinite;
+}
+
+/* Pausa quando o mouse passa por cima ou quando a pessoa toca/segura nela */
+.marquee:hover .marquee__track,
+.marquee:active .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.marquee__list li {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.35rem);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.marquee__list li::before {
+  content: "✦";
+  content: "✦" / "";
+  font-size: 0.9em;
+}
+
+/* As duas listas são iguais: andar 50% e voltar ao início cria o loop infinito */
+@keyframes correr {
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- 7. Três cartões ---------- */
+.info {
+  display: grid;
+  gap: var(--espaco-grade);
+  margin-top: var(--espaco-grade);
+}
+
+.info__title {
+  margin-bottom: 4px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.info__text {
+  color: var(--cor-texto-2);
+  font-size: 0.95rem;
+}
+
+.info__text--main {
+  color: var(--cor-texto);
+}
+
+/* 4 cartões: 2 por linha no tablet, os 4 lado a lado no desktop */
+@media (min-width: 640px) {
+  .info {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .info {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* Com 4 colunas os cartões ficam mais estreitos: título um pouco menor */
+  .info__title {
+    font-size: 1.15rem;
+  }
+}
+
+/* ---------- 8. Idiomas ---------- */
+.languages {
+  margin-top: var(--espaco-grade);
+}
+
+.languages__card {
+  display: grid;
+  gap: 28px;
+  padding: 44px 22px 28px;
+}
+
+.sticker--hello {
+  --rot: 5deg;
+  top: -18px;
+  right: 20px;
+}
+
+.section-title {
+  margin-bottom: 16px;
+  font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.languages__desc {
+  max-width: 60ch;
+  color: var(--cor-texto-2);
+  font-size: 0.95rem;
+}
+
+.languages__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.lang-card {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-interno);
+  background: var(--cor-fundo);
+}
+
+.lang-card__code {
+  margin-bottom: 6px;
+  font-family: var(--fonte-mono);
+  font-size: 1.15rem;
+  color: var(--cor-laranja);
+}
+
+.lang-card__name {
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.lang-card__level {
+  font-size: 0.78rem;
+  color: var(--cor-texto-2);
+}
+
+@media (min-width: 768px) {
+  .languages__card {
+    padding: 56px 40px 40px;
+  }
+
+  .sticker--hello {
+    right: 36px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .languages__card {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 56px 40px;
+  }
+}
+
+/* ---------- 9. Projetos ---------- */
+.projects-section {
+  padding-top: 88px;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.section-head__title {
+  font-size: clamp(2.4rem, 1.6rem + 3.5vw, 3.75rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.link-mono {
+  padding: 8px 0;
+  font-family: var(--fonte-mono);
+  font-size: 0.8rem;
+  text-decoration: none;
+}
+
+.link-mono:hover {
+  color: var(--cor-laranja);
+}
+
+.projects,
+.projects__grid {
+  display: grid;
+  gap: var(--espaco-grade);
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-cartao);
+  background: var(--cor-cartao);
+}
+
+/* Hover: o cartão sobe 6px e a borda fica laranja */
+.project:hover,
+.project:focus-within {
+  border-color: var(--cor-laranja);
+}
+
+.project:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 40px -24px rgba(255, 122, 26, 0.45);
+}
+
+.project__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--raio-interno);
+  background: var(--cor-reserva);
+}
+
+.project__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Espaço reservado com o nome do projeto (enquanto não há print) */
+.project__placeholder {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  text-align: center;
+  font-size: clamp(1.4rem, 1rem + 2vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--cor-texto-2);
+  background-image: radial-gradient(circle, var(--cor-borda) 1.2px, transparent 1.6px);
+  background-size: 20px 20px;
+}
+
+/* Bloco de código (To-do List API sem print) */
+.project__media--code {
+  aspect-ratio: auto;
+  min-height: 220px;
+  background: var(--cor-cartao-escuro);
+}
+
+.code-sample {
+  height: 100%;
+  margin: 0;
+  padding: 20px;
+  overflow-x: auto;
+  font-family: var(--fonte-mono);
+  font-size: clamp(0.7rem, 0.62rem + 0.3vw, 0.82rem);
+  line-height: 1.65;
+  color: var(--cor-texto);
+  white-space: pre;
+}
+
+.code-sample__method { color: var(--cor-laranja); font-weight: 500; }
+.code-sample__key    { color: var(--cor-laranja-claro); }
+.code-sample__value  { color: var(--cor-creme); }
+.code-sample__muted  { color: var(--cor-texto-2); }
+
+.project__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 10px 10px;
+}
+
+.project__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Etiqueta "em desenvolvimento", com um ponto âmbar pulsando */
+.project__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 12px 4px 10px;
+  border: 1px solid var(--cor-laranja);
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  color: var(--cor-laranja-claro);
+}
+
+.project__status::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  animation: pulsar-laranja 2s ease-out infinite;
+}
+
+/* Variação de conquista (TCC): estrela no lugar do ponto, fundo creme */
+.project__status--award {
+  border-color: transparent;
+  background: var(--cor-creme);
+  color: var(--cor-sobre-laranja);
+  font-weight: 500;
+}
+
+.project__status--award::before {
+  content: "★";
+  width: auto;
+  height: auto;
+  border-radius: 0;
+  background: none;
+  color: var(--cor-laranja);
+  font-size: 0.85rem;
+  line-height: 1;
+  animation: none;
+}
+
+@keyframes pulsar-laranja {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0.6); }
+  70%  { box-shadow: 0 0 0 7px rgba(255, 122, 26, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 122, 26, 0); }
+}
+
+.project__num {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  color: var(--cor-laranja-claro);
+}
+
+.project__title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.project__desc {
+  font-size: 0.92rem;
+  color: var(--cor-texto-2);
+}
+
+.project__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project__tags li {
+  padding: 4px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-mono);
+  font-size: 0.72rem;
+}
+
+.project__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+@media (min-width: 768px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Projeto em destaque: imagem de um lado, texto do outro */
+@media (min-width: 900px) {
+  .project--featured {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    align-items: center;
+    gap: 28px;
+    padding: 14px;
+  }
+
+  .project--featured .project__body {
+    padding: 24px 24px 24px 0;
+  }
+
+  .project--featured .project__title {
+    font-size: 2rem;
+  }
+
+  .project--featured .project__desc {
+    font-size: 1rem;
+  }
+
+  /* Cartão largo com a imagem do lado direito */
+  .project--reverse {
+    grid-template-columns: 1fr 1.15fr;
+  }
+
+  .project--reverse .project__media {
+    order: 2;
+  }
+
+  .project--reverse .project__body {
+    padding: 24px 0 24px 24px;
+  }
+}
+
+/* ---------- 9b. Trajetória ---------- */
+.journey {
+  padding-top: 88px;
+}
+
+.journey__grid {
+  display: grid;
+  gap: var(--espaco-grade);
+  align-items: start;
+}
+
+/* Linha do tempo: uma linha vertical com um ponto laranja em cada item */
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 28px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none; /* tira os números 1., 2. da lista */
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 5px;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--cor-borda);
+}
+
+.timeline__item {
+  position: relative;
+  padding-left: 32px;
+}
+
+.timeline__item::before {
+  content: "";
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cor-laranja);
+  box-shadow: 0 0 0 4px var(--cor-cartao);
+}
+
+.timeline__date {
+  font-family: var(--fonte-mono);
+  font-size: 0.75rem;
+  color: var(--cor-laranja-claro);
+}
+
+.timeline__role {
+  margin: 4px 0 2px;
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.timeline__place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 10px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.timeline__type {
+  padding: 2px 10px;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-pilula);
+  font-family: var(--fonte-mono);
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: var(--cor-texto-2);
+}
+
+.timeline__desc {
+  font-size: 0.92rem;
+  color: var(--cor-texto-2);
+}
+
+/* Lista de cursos */
+.courses__item {
+  padding-block: 14px;
+  border-top: 1px solid var(--cor-borda);
+}
+
+.courses__item:first-child {
+  padding-top: 4px;
+  border-top: 0;
+}
+
+.courses__item:last-child {
+  padding-bottom: 0;
+}
+
+.courses__name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+a.courses__name:hover {
+  color: var(--cor-laranja);
+}
+
+.courses__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--cor-texto-2);
+}
+
+@media (min-width: 1024px) {
+  .journey__grid {
+    grid-template-columns: 1fr 1.1fr;
+  }
+}
+
+/* ---------- 10. Contato ---------- */
+.contact {
+  padding-top: 104px;
+}
+
+.contact__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 22px 56px;
+  text-align: center;
+}
+
+.contact__title {
+  font-size: clamp(2rem, 1.3rem + 3.6vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+
+.contact__title .accent {
+  display: block;
+}
+
+.contact__text {
+  color: var(--cor-texto-2);
+}
+
+.contact__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.contact__email {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.sticker--available {
+  --rot: -7deg;
+  top: -20px;
+  left: 20px;
+}
+
+.sticker--code {
+  --rot: 6deg;
+  right: 20px;
+  bottom: -18px;
+  background: var(--cor-laranja);
+  font-family: var(--fonte-mono);
+  font-weight: 500;
+}
+
+@media (min-width: 768px) {
+  .contact__card {
+    padding: 80px 48px 72px;
+  }
+
+  .sticker--available {
+    left: 36px;
+  }
+
+  .sticker--code {
+    right: 36px;
+  }
+}
+
+/* ---------- 11. Footer ---------- */
+.footer {
+  padding: 64px 0 40px;
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--fonte-mono);
+  font-size: 0.78rem;
+  color: var(--cor-texto-2);
+}
+
+.footer a {
+  display: inline-block;
+  text-decoration: none;
+  transition: transform 0.25s ease;
+}
+
+/* "voltar ao topo" sobe um pouquinho ao passar o mouse */
+.footer a:hover {
+  color: var(--cor-laranja);
+  transform: translateY(-3px);
+}
+
+/* ---------- 12. Aviso flutuante (toast) ---------- */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  z-index: 100;
+  max-width: calc(100% - 32px);
+  padding: 12px 22px;
+  border-radius: var(--raio-pilula);
+  background: var(--cor-creme);
+  color: var(--cor-sobre-laranja);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+  box-shadow: 0 16px 32px var(--sombra);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- 12b. Página 404 ---------- */
+.notfound {
+  padding-block: 40px 24px;
+}
+
+.notfound__card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  padding: 56px 22px 48px;
+  text-align: center;
+}
+
+/* O "404" gigante */
+.notfound__code {
+  font-size: clamp(5.5rem, 3rem + 14vw, 11rem);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+}
+
+.notfound__card .tag {
+  align-self: center;
+}
+
+.notfound__text {
+  max-width: 46ch;
+  color: var(--cor-texto-2);
+}
+
+.notfound__terminal {
+  --rot: 1.5deg;
+  width: min(100%, 380px);
+  margin-block: 8px;
+  text-align: left;
+}
+
+.terminal__error {
+  color: var(--cor-texto-2);
+}
+
+.terminal__x {
+  color: #FF5F57;
+}
+
+/* Ponto vermelho no lugar do verde */
+.dot--error {
+  background: #FF5F57;
+  animation: none;
+}
+
+.sticker--lost {
+  --rot: -8deg;
+  top: -20px;
+  right: 20px;
+  font-family: var(--fonte-mono);
+}
+
+@media (min-width: 768px) {
+  .notfound {
+    padding-top: 64px;
+  }
+
+  .notfound__card {
+    padding: 72px 48px 64px;
+  }
+
+  .sticker--lost {
+    right: 48px;
+  }
+}
+
+/* ---------- 13. Animação de entrada ----------
+   Usa a propriedade "translate" (separada de "transform"),
+   assim não briga com o hover e o flutuar, que usam transform. */
+.js .reveal {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity 0.7s ease, translate 0.7s ease;
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Os cartões de projeto juntam as duas transições: entrada e hover */
+.js .project {
+  transition: opacity 0.7s ease, translate 0.7s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* ---------- 14. Menos movimento ----------
+   Se a pessoa desativou animações no sistema, desligamos
+   o flutuar, o cursor, o pulso e a entrada.
+   A faixa de tecnologias continua correndo, só que bem mais devagar. */
+@media (prefers-reduced-motion: reduce) {
+  .float,
+  .dot,
+  .terminal__cursor,
+  .project__status::before {
+    animation: none;
+  }
+
+  .marquee__track {
+    animation-duration: 70s;
+  }
+
+  .js .reveal {
+    opacity: 1;
+    translate: none;
+    transition: none;
+  }
+
+  .btn,
+  .project,
+  .js .project,
+  .toast {
+    transition: none;
+  }
+
+  .btn:hover,
+  .project:hover {
+    transform: none;
+  }
+
+}

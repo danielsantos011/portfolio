@@ -1,0 +1,13 @@
+Coloque nesta pasta as imagens do portfólio, com estes nomes exatos:
+
+  foto.jpg        sua foto (quadrada, ex.: 800x800)
+  papo.png        print do projeto Papo (16:10, ex.: 1280x800)
+  prompts.png     print do Gerenciador de Prompts (16:10)
+  estufa.jpg      foto da Estufa Inteligente (16:10, ex.: 1280x800)
+  curriculo.pdf   seu currículo (botão "Baixar currículo")
+
+Já estão aqui:
+  favicon.svg     ícone da aba do navegador
+  og-image.png    imagem que aparece ao compartilhar o link (1200x630)
+
+Enquanto uma imagem não existir, o site mostra um espaço reservado no lugar.

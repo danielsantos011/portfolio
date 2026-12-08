@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daniel Santos · Desenvolvedor Front-end</title>
+
+  <!-- SEO -->
+  <meta name="description" content="Portfólio de Daniel Santos, desenvolvedor front-end júnior de São Paulo. Projetos com HTML, CSS e JavaScript.">
+  <meta name="author" content="Daniel Santos">
+  <meta name="theme-color" content="#FBF6F1">
+
+  <!-- Open Graph: como o link aparece quando é compartilhado (LinkedIn, WhatsApp...) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Daniel Santos · Desenvolvedor Front-end">
+  <meta property="og:description" content="Portfólio de Daniel Santos, desenvolvedor front-end júnior de São Paulo. Projetos com HTML, CSS e JavaScript.">
+  <meta property="og:url" content="https://danielsantos011.github.io/portfolio/">
+  <meta property="og:image" content="https://danielsantos011.github.io/portfolio/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="pt_BR">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fontes do Google: Sora e JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Sora:wght@400;600;700;800&display=swap">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <!-- Roda antes da página aparecer:
+       1) avisa ao CSS que o JavaScript está ligado (usado pela animação de entrada);
+       2) aplica o tema: o padrão é o claro; só fica escuro se a pessoa escolheu antes.
+          Fazer isso aqui evita a página piscar no tema errado ao abrir.
+       O botão que troca o tema fica no main.js. -->
+  <script>
+    document.documentElement.classList.add("js");
+    try {
+      if (localStorage.getItem("portfolio-tema") !== "dark") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch (erro) {
+      document.documentElement.dataset.theme = "light";
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo" data-i18n="skipLink">Pular para o conteúdo</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <!-- Linha laranja que mostra quanto da página já foi rolado -->
+    <div class="scroll-progress" aria-hidden="true"></div>
+    <div class="container header__inner">
+      <a href="#inicio" class="logo">&lt;daniel /&gt;</a>
+
+      <!-- Botão hambúrguer: só aparece no celular -->
+      <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="menu" aria-label="Abrir menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="menu" aria-label="Menu principal" data-i18n-aria="navLabel">
+        <ul class="nav__list">
+          <li><a href="#inicio" class="nav__link" data-i18n="navHome">Início</a></li>
+          <li><a href="#projetos" class="nav__link" data-i18n="navProjects">Projetos</a></li>
+          <li><a href="#trajetoria" class="nav__link" data-i18n="navJourney">Trajetória</a></li>
+          <li><a href="#idiomas" class="nav__link" data-i18n="navLanguages">Idiomas</a></li>
+          <li><a href="#contato" class="nav__link" data-i18n="navContact">Contato</a></li>
+        </ul>
+      </nav>
+
+      <div class="lang" role="group" aria-label="Escolher idioma" data-i18n-aria="langLabel">
+        <svg class="lang__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        </svg>
+        <button type="button" class="lang__btn" data-lang="pt" lang="pt-BR" aria-label="Português" aria-pressed="true">PT</button>
+        <button type="button" class="lang__btn" data-lang="es" lang="es" aria-label="Español" aria-pressed="false">ES</button>
+        <button type="button" class="lang__btn" data-lang="fr" lang="fr" aria-label="Français" aria-pressed="false">FR</button>
+      </div>
+
+      <!-- Botão de tema: o rótulo muda com o idioma e o tema (veja main.js) -->
+      <button type="button" class="theme-toggle" aria-label="Mudar para o tema claro">
+        <svg class="theme-toggle__sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="4.2"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/>
+        </svg>
+        <svg class="theme-toggle__moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+          <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+
+    <!-- ================= HERO (grade bento) ================= -->
+    <section id="inicio" class="container bento hero" tabindex="-1" aria-labelledby="hero-titulo">
+      <div class="card card--accent hero__main reveal">
+        <p class="tag">
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="heroTag">Procurando minha primeira vaga</span>
+        </p>
+
+        <h1 class="hero__title" id="hero-titulo" data-i18n-html="heroTitle">
+          Desenvolvedor <span class="accent">Front-end</span> criando páginas que dá gosto de usar.
+        </h1>
+
+        <p class="hero__text" data-i18n="heroText">
+          Oi, eu sou o Daniel Santos, de São Paulo. Crio interfaces com HTML, CSS e JavaScript, e coloco cada projeto no ar pelo GitHub.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#projetos" class="btn btn--primary" data-i18n="heroCtaProjects">Ver projetos →</a>
+          <!-- Currículo em assets/curriculo.pdf. O "download" define o nome do arquivo baixado. -->
+          <a href="assets/curriculo.pdf" class="btn btn--ghost" download="Curriculo-Daniel-Santos.pdf" data-i18n="heroCtaCv">Baixar currículo</a>
+        </div>
+      </div>
+
+      <!-- Foto: coloque sua foto em assets/foto.jpg -->
+      <div class="card photo reveal">
+        <img src="assets/foto.jpg" alt="Foto de Daniel Santos" data-i18n-alt="photoAlt" width="720" height="720">
+        <span class="photo__placeholder" data-i18n="photoPlaceholder">Foto</span>
+      </div>
+
+      <!-- Terminal flutuante: o comando é digitado pelo main.js -->
+      <div class="terminal-wrap reveal">
+        <div class="terminal float" role="img" aria-label="Terminal: git push origin main, deploy feito no GitHub Pages" data-i18n-aria="terminalLabel">
+          <div class="terminal__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p class="terminal__line" aria-hidden="true">
+            <span class="terminal__prompt">$</span><span id="terminal-comando"></span><span class="terminal__cursor"></span>
+          </p>
+          <p class="terminal__line terminal__ok" id="terminal-ok" aria-hidden="true" hidden>
+            <span class="terminal__check">✓</span> <span data-i18n="termOk">deploy feito no GitHub Pages</span>
+          </p>
+          <p class="terminal__line" id="terminal-final" aria-hidden="true" hidden>
+            <span class="terminal__prompt">$</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= FAIXA DE TECNOLOGIAS ================= -->
+    <section class="container" aria-label="Tecnologias que uso" data-i18n-aria="techLabel">
+      <div class="marquee">
+        <div class="marquee__track">
+          <!-- Cada lista repete as tecnologias 2 vezes para ficar mais larga que a tela.
+               As repetições têm aria-hidden para o leitor de tela não ler tudo de novo. -->
+          <ul class="marquee__list">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Git</li><li>GitHub</li><li>Arduino</li><li>ESP32</li>
+            <li aria-hidden="true">HTML</li><li aria-hidden="true">CSS</li><li aria-hidden="true">JavaScript</li><li aria-hidden="true">PHP</li><li aria-hidden="true">Git</li><li aria-hidden="true">GitHub</li><li aria-hidden="true">Arduino</li><li aria-hidden="true">ESP32</li>
+          </ul>
+          <!-- Cópia da lista: é o que faz o loop parecer infinito. -->
+          <ul class="marquee__list" aria-hidden="true">
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Git</li><li>GitHub</li><li>Arduino</li><li>ESP32</li>
+            <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>Git</li><li>GitHub</li><li>Arduino</li><li>ESP32</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TRÊS CARTÕES ================= -->
+    <section class="container info" aria-label="Sobre mim" data-i18n-aria="aboutSection">
+      <article class="card info__card reveal">
+        <h2 class="label" data-i18n="aboutLabel">sobre</h2>
+        <p class="info__text info__text--main" data-i18n="aboutText">
+          Comecei a programar por influência desde a infância e me apaixonei pela área. Hoje estudo todo dia para transformar ideias em páginas rápidas, bonitas e fáceis de usar.
+        </p>
+      </article>
+
+      <article class="card info__card reveal">
+        <h2 class="label" data-i18n="studyLabel">estudando agora</h2>
+        <p class="info__title" data-i18n="studyTitle">CS50 de Harvard</p>
+        <p class="info__text" data-i18n="studyText">Introdução à Ciência da Computação, edição 2026</p>
+      </article>
+
+      <article class="card info__card reveal">
+        <h2 class="label" data-i18n="eduLabel">formação</h2>
+        <p class="info__title" data-i18n="eduCourse">Técnico em Eletrônica integrado ao Ensino Médio</p>
+        <p class="info__text" data-i18n="eduSchool">Etec Carolina Carinhato Sampaio</p>
+      </article>
+
+      <article class="card info__card reveal">
+        <h2 class="label" data-i18n="elecLabel">eletrônica</h2>
+        <p class="info__title" data-i18n="elecTitle">Do circuito ao código</p>
+        <p class="info__text" data-i18n="elecText">Arduino, ESP32, soldagem, multímetro, osciloscópio, crimpagem e cabeamento de rede.</p>
+      </article>
+    </section>
+
+    <!-- ================= IDIOMAS ================= -->
+    <section id="idiomas" class="container languages" tabindex="-1" aria-labelledby="idiomas-titulo">
+      <div class="card card--accent languages__card reveal">
+        <span class="sticker sticker--hello float" aria-hidden="true">Hello · Hola · Bonjour</span>
+
+        <div class="languages__text">
+          <p class="label" data-i18n="langEyebrow">idiomas · desafio pessoal</p>
+          <h2 class="section-title" id="idiomas-titulo" data-i18n="langTitle">Aprendendo novas línguas para conhecer novas culturas.</h2>
+          <p class="languages__desc" data-i18n="langText">
+            Estudo inglês, espanhol e francês por conta própria, como um desafio pessoal. Cada idioma abre uma porta para outras pessoas, outras culturas e outras formas de ver o mundo.
+          </p>
+        </div>
+
+        <ul class="languages__grid">
+          <li class="lang-card">
+            <span class="lang-card__code" aria-hidden="true">PT</span>
+            <span class="lang-card__name" data-i18n="langPt">Português</span>
+            <span class="lang-card__level" data-i18n="levelNative">nativo</span>
+          </li>
+          <li class="lang-card">
+            <span class="lang-card__code" aria-hidden="true">EN</span>
+            <span class="lang-card__name" data-i18n="langEn">Inglês</span>
+            <span class="lang-card__level" data-i18n="levelStudying">estudando</span>
+          </li>
+          <li class="lang-card">
+            <span class="lang-card__code" aria-hidden="true">ES</span>
+            <span class="lang-card__name" data-i18n="langEs">Espanhol</span>
+            <span class="lang-card__level" data-i18n="levelStudying">estudando</span>
+          </li>
+          <li class="lang-card">
+            <span class="lang-card__code" aria-hidden="true">FR</span>
+            <span class="lang-card__name" data-i18n="langFr">Francês</span>
+            <span class="lang-card__level" data-i18n="levelStudying">estudando</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROJETOS ================= -->
+    <section id="projetos" class="container projects-section" tabindex="-1" aria-labelledby="projetos-titulo">
+      <div class="section-head">
+        <h2 class="section-head__title" id="projetos-titulo"><span data-i18n="projectsTitle">Projetos</span><span class="accent" aria-hidden="true">.</span></h2>
+        <a class="link-mono" href="https://github.com/danielsantos011?tab=repositories" target="_blank" rel="noopener">
+          <span data-i18n="projectsAll">todos no GitHub ↗</span>
+          <span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+        </a>
+      </div>
+
+      <!-- Os cartões são criados pelo main.js a partir de js/projects.js -->
+      <div class="projects" id="lista-projetos">
+        <noscript><p class="info__text">Ative o JavaScript para ver os projetos.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ================= TRAJETÓRIA ================= -->
+    <!-- Os itens são criados pelo main.js a partir de js/journey.js -->
+    <section id="trajetoria" class="container journey" tabindex="-1" aria-labelledby="trajetoria-titulo">
+      <div class="section-head">
+        <h2 class="section-head__title" id="trajetoria-titulo"><span data-i18n="journeyTitle">Trajetória</span><span class="accent" aria-hidden="true">.</span></h2>
+      </div>
+
+      <div class="journey__grid">
+        <article class="card journey__card reveal" aria-labelledby="experiencia-titulo">
+          <h3 class="label" id="experiencia-titulo" data-i18n="expLabel">experiência prática · formação e voluntariado</h3>
+          <ol class="timeline" id="lista-experiencias"></ol>
+        </article>
+
+        <article class="card journey__card reveal" aria-labelledby="cursos-titulo">
+          <h3 class="label" id="cursos-titulo" data-i18n="coursesLabel">cursos e certificados</h3>
+          <ul class="courses" id="lista-cursos"></ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= CONTATO ================= -->
+    <section id="contato" class="container contact" tabindex="-1" aria-labelledby="contato-titulo">
+      <div class="card card--accent contact__card reveal">
+        <span class="sticker sticker--available float" aria-hidden="true" data-i18n="contactSticker">disponível!</span>
+        <span class="sticker sticker--code float" aria-hidden="true">&lt;/contato&gt;</span>
+
+        <h2 class="contact__title" id="contato-titulo" data-i18n-html="contactTitle">
+          Vamos construir algo <span class="accent">juntos?</span>
+        </h2>
+        <p class="contact__text" data-i18n="contactText">Me chama em qualquer um desses canais.</p>
+
+        <div class="contact__actions">
+          <!-- O e-mail fica na constante EMAIL, no topo de js/main.js -->
+          <button type="button" class="btn btn--primary contact__email" id="botao-email">
+            <span id="email-texto">danielsdcruz01@gmail.com</span>
+            <span class="sr-only" data-i18n="emailHint">(clique para copiar)</span>
+          </button>
+          <a class="btn btn--ghost" href="https://www.linkedin.com/in/daniel-santos-cruz-/" target="_blank" rel="noopener">
+            LinkedIn ↗<span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+          </a>
+          <a class="btn btn--ghost" href="https://github.com/danielsantos011" target="_blank" rel="noopener">
+            GitHub ↗<span class="sr-only" data-i18n="newTab">(abre em nova aba)</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>© 2026 Daniel Santos</p>
+      <a href="#inicio" data-i18n="footerTop">voltar ao topo ↑</a>
+    </div>
+  </footer>
+
+  <!-- Aviso flutuante ("E-mail copiado!"). role="status" faz o leitor de tela anunciar. -->
+  <div class="toast" id="aviso" role="status" aria-live="polite"></div>
+
+  <!-- A ordem importa: textos e projetos primeiro, interação por último -->
+  <script src="js/translations.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/journey.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
